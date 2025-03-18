@@ -5,6 +5,10 @@ TagManager:
   serializedVersion: 2
   tags:
   - Ceil
+  - Danger
+  - Jump
+  - Table
+  - Bubble
   layers:
   - Default
   - TransparentFX
@@ -12,7 +16,7 @@ TagManager:
   - 
   - Water
   - UI
-  - 
+  - Obj
   - 
   - 
   - 
@@ -44,4 +48,7 @@ TagManager:
     locked: 0
   - name: Default
     uniqueID: 0
+    locked: 0
+  - name: sight
+    uniqueID: 3781840397
     locked: 0

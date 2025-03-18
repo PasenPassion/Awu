@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections;
 using Unity.VisualScripting;
+using DG.Tweening;
 
 public class PlayerController : MonoBehaviour
 {
@@ -19,6 +20,7 @@ public class PlayerController : MonoBehaviour
     private Coroutine vibrationCoroutine; // 震动协程句柄，确保不会重复开启多个震动
     private bool isPickUping;
     GameObject Bubble;
+    [SerializeField] Transform bubblePos;
     void Start()
     {
         gamepad = Gamepad.current;
@@ -28,6 +30,7 @@ public class PlayerController : MonoBehaviour
 
     void Move()
     {
+
         horizontal = Input.GetAxis("Horizontal");
         vertical = Input.GetAxis("Vertical");
         Vector3 moveDirection = new Vector3(horizontal, 0f, vertical);
@@ -150,7 +153,7 @@ public class PlayerController : MonoBehaviour
     {
         if (gamepad != null)
         {
-            gamepad.SetMotorSpeeds(0.5f, 0.5f); // 设置震动
+            gamepad.SetMotorSpeeds(0.3f, 0.3f); // 设置震动
             yield return new WaitForSeconds(duration); // 震动 `duration` 秒
             StopVibration();
         }
@@ -174,11 +177,12 @@ public class PlayerController : MonoBehaviour
         Bubble = collider.transform.GetChild(0).gameObject;
         Bubble.SetActive(false);
         Bubble.transform.parent = transform;
+        Bubble.transform.position = bubblePos.position;
         //Bubble.transform.position=new Vector3(transform.position.x+PickPositionOffset.x, transform.position.y+PickPositionOffset.y, 0);
         Bubble.SetActive(true);
         MoveSpeed = MoveSpeedWithBubble;
         isPickUping = true;
-        GetComponent<BallBuff>().HaveBall(true, BallType.Blue);
+        GetComponent<BallBuff>().HaveBall(true, BallType.Blue, Bubble.transform);
     }
     void Put(Collider collider)
     {
@@ -188,7 +192,7 @@ public class PlayerController : MonoBehaviour
         Bubble.SetActive(true);
         MoveSpeed = MoveSpeedWithoutBubble;
         isPickUping = false;
-        GetComponent<BallBuff>().HaveBall(false, BallType.Blue);
+        GetComponent<BallBuff>().HaveBall(false, BallType.Blue, null);
         Bubble = null;
     }
 
